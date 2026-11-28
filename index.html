@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolzaar - Free Online Tools</title>
+<meta name="description" content="Discover free online AI and utility tools at Toolzaar.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#111a30}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:75px 20px 55px;background:linear-gradient(135deg,#24144c,#101c3c)}
+.hero h1{font-size:42px;margin-bottom:18px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#d1d5db;font-size:17px;margin-bottom:25px}
+.search{max-width:520px;margin:auto}
+.search input{width:100%;padding:16px;border:0;border-radius:12px;font-size:16px}
+main{padding:45px 7%}
+h2{margin-bottom:25px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.tool{background:#17213a;padding:25px;border-radius:16px;border:1px solid #303c59}
+.tool .emoji{font-size:35px}
+.tool h3{margin:15px 0 10px}
+.tool p{color:#b9c2d5;line-height:1.5}
+.tool button{margin-top:18px;padding:11px 17px;background:#8b5cf6;color:white;border:0;border-radius:9px;font-weight:bold}
+footer{text-align:center;padding:30px;background:#111a30;color:#aab2c5}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ Toolzaar</div>
+<nav><a href="#home">Home</a><a href="#tools">Tools</a></nav>
+</header>
+<section class="hero" id="home">
+<h1>Free Tools, <span>Smart Solutions</span></h1>
+<p>Discover useful free online tools in one place.</p>
+<div class="search"><input id="search" placeholder="Search your favourite tool..." oninput="filterTools()"></div>
+</section>
+<main id="tools">
+<h2>Explore Our Free Tools 🚀</h2>
+<div class="tools" id="toolList">
+<div class="tool"><div class="emoji">✍️</div><h3>AI Story Generator</h3><p>Create creative stories with a simple prompt.</p><button onclick="story()">Try Tool</button></div>
+<div class="tool"><div class="emoji">📝</div><h3>Text Generator</h3><p>Generate text from your own ideas.</p><button onclick="textTool()">Try Tool</button></div>
+<div class="tool"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Reduce image file size in your browser.</p><button onclick="compress()">Try Tool</button></div>
+<div class="tool"><div class="emoji">🔊</div><h3>Text to Speech</h3><p>Listen to text using your browser voice.</p><button onclick="speech()">Try Tool</button></div>
+</div>
+</main>
+<footer>© 2026 Toolzaar. All rights reserved.</footer>
+<script>
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool').forEach(t=>t.style.display=t.innerText.toLowerCase().includes(q)?'block':'none');
+}
+function story(){let p=prompt("Enter your story idea:");if(p)alert("Your story idea: "+p+"\nAI generation will be added in a future version.");}
+function textTool(){let p=prompt("Enter your topic:");if(p)alert("Your topic: "+p+"\nText generation will be added in a future version.");}
+function compress(){
+let i=document.createElement('input');i.type='file';i.accept='image/*';
+i.onchange=async()=>{if(!i.files[0])return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=img.width;c.height=img.height;ctx.drawImage(img,0,0);c.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='compressed.jpg';a.click();URL.revokeObjectURL(a.href);},'image/jpeg',0.65);};img.src=URL.createObjectURL(i.files[0]);};i.click();
+}
+function speech(){let t=prompt("Enter text to speak:");if(t&&'speechSynthesis'in window){let u=new SpeechSynthesisUtterance(t);speechSynthesis.speak(u);}else alert("Speech is not supported in this browser.");}
+</script>
+</body>
+</html>
